@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online PDF tools to merge, split, compress, convert PDFs to Word, Excel, PowerPoint, JPG, and more. Edit, sign, watermark, and organize your PDFs with our easy-to-use tools.">
+    <meta name="keywords" content="PDF tools, merge PDF, split PDF, compress PDF, PDF to Word, PDF to Excel, PDF to PowerPoint, PDF to JPG, online PDF editor, PDF converter">
+    <title>PDF Tools - Free Online PDF Editor & Converter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f8fafc;
+            --accent: #3b82f6;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9)), url('https://images.unsplash.com/photo-1639762681057-408e52192e55?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .tool-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background-color: var(--secondary);
+            padding: 5rem 2rem;
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #1e293b;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* <mark> element styling for highlighted code additions */
+        mark {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDFTools</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> Tools</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i> Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Free Online PDF Tools</h1>
+            <p>Convert, edit, merge, split, compress, and secure your PDFs with our easy-to-use tools. All features are completely free!</p>
+            <div class="hero-btns">
+                <a href="#" class="btn">Get Started</a>
+                <a href="#" class="btn btn-secondary">View All Tools</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2>Powerful PDF Tools</h2>
+            <p>Everything you need to manage your PDF documents in one place</p>
+        </div>
+        
+        <div class="tools-grid">
+            <!-- Merge PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Merge PDF</h3>
+                <p>Combine PDFs in the order you want with the easiest PDF merger available.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Split PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h3>Split PDF</h3>
+                <p>Separate one page or a whole set for easy conversion into independent PDF files.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Compress PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-compress"></i>
+                </div>
+                <h3>Compress PDF</h3>
+                <p>Reduce file size while optimizing for maximal PDF quality.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PDF to Word -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <h3>PDF to Word</h3>
+                <p>Easily convert your PDF files into easy to edit DOC and DOCX documents. The converted WORD document is almost 100% accurate.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PDF to PowerPoint -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-powerpoint"></i>
+                </div>
+                <h3>PDF to PowerPoint</h3>
+                <p>Turn your PDF files into easy to edit PPT and PPTX slideshows.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PDF to Excel -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <h3>PDF to Excel</h3>
+                <p>Pull data straight from PDFs into Excel spreadsheets in a few short seconds.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Word to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <h3>Word to PDF</h3>
+                <p>Make DOC and DOCX files easy to read by converting them to PDF.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PowerPoint to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-powerpoint"></i>
+                </div>
+                <h3>PowerPoint to PDF</h3>
+                <p>Make PPT and PPTX slideshows easy to view by converting them to PDF.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Excel to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <h3>Excel to PDF</h3>
+                <p>Make EXCEL spreadsheets easy to read by converting them to PDF.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Edit PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Edit PDF</h3>
+                <p>Add text, images, shapes or freehand annotations to a PDF document. Edit the size, font, and color of the added content.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PDF to JPG -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-image"></i>
+                </div>
+                <h3>PDF to JPG</h3>
+                <p>Convert each PDF page into a JPG or extract all images contained in a PDF.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- JPG to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h3>JPG to PDF</h3>
+                <p>Convert JPG images to PDF in seconds. Easily adjust orientation and margins.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Sign PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-signature"></i>
+                </div>
+                <h3>Sign PDF</h3>
+                <p>Sign yourself or request electronic signatures from others.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Watermark -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>Watermark</h3>
+                <p>Stamp an image or text over your PDF in seconds. Choose the typography, transparency and position.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Rotate PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3>Rotate PDF</h3>
+                <p>Rotate your PDFs the way you need them. You can even rotate multiple PDFs at once!</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- HTML to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <h3>HTML to PDF</h3>
+                <p>Convert webpages in HTML to PDF. Copy and paste the URL of the page you want and convert it to PDF with a click.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Unlock PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-lock-open"></i>
+                </div>
+                <h3>Unlock PDF</h3>
+                <p>Remove PDF password security, giving you the freedom to use your PDFs as you want.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Protect PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Protect PDF</h3>
+                <p>Protect PDF files with a password. Encrypt PDF documents to prevent unauthorized access.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Organize PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3>Organize PDF</h3>
+                <p>Sort pages of your PDF file however you like. Delete PDF pages or add PDF pages to your document at your convenience.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- PDF to PDF/A -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-archive"></i>
+                </div>
+                <h3>PDF to PDF/A</h3>
+                <p>Transform your PDF to PDF/A, the ISO-standardized version of PDF for long-term archiving. Your PDF will preserve formatting when accessed in the future.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Repair PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Repair PDF</h3>
+                <p>Repair a damaged PDF and recover data from corrupt PDF. Fix PDF files with our Repair tool.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Page numbers -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-list-ol"></i>
+                </div>
+                <h3>Page numbers</h3>
+                <p>Add page numbers into PDFs with ease. Choose your positions, dimensions, typography.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Scan to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Scan to PDF</h3>
+                <p>Capture document scans from your mobile device and send them instantly to your browser.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- OCR PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>OCR PDF</h3>
+                <p>Easily convert scanned PDF into searchable and selectable documents.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Compare PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Compare PDF</h3>
+                <p>Show a side-by-side document comparison and easily spot changes between different file versions.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Redact PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-redo"></i>
+                </div>
+                <h3>Redact PDF</h3>
+                <p>Redact text and graphics to permanently remove sensitive information from a PDF.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+            
+            <!-- Crop PDF -->
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-crop"></i>
+                </div>
+                <h3>Crop PDF</h3>
+                <p>Crop margins of PDF documents or select specific areas, then apply the changes to one page or the whole document.</p>
+                <a href="#" class="btn">Use Tool</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Simple steps to manage your PDFs efficiently</p>
+        </div>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Upload Your File</h3>
+                <p>Select your PDF file from your device or drag and drop it to the upload area.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Apply Changes</h3>
+                <p>Use our tools to edit, convert, merge, split, or secure your PDF as needed.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Download Result</h3>
+                <p>Download your modified PDF file to your device in seconds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Start Using Our PDF Tools Today</h2>
+        <p>No registration required. All tools are completely free to use with no hidden fees or watermarks.</p>
+        <a href="#" class="btn">Get Started Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>PDFTools</h3>
+                <p>Your all-in-one solution for managing PDF documents online. Free, secure, and easy to use.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Popular Tools</h3>
+                <ul>
+                    <li><a href="#">Merge PDF</a></li>
+                    <li><a href="#">Split PDF</a></li>
+                    <li><a href="#">Compress PDF</a></li>
+                    <li><a href="#">PDF to Word</a></li>
+                    <li><a href="#">PDF to Excel</a></li>
+                    <li><a href="#">PDF to PowerPoint</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">GDPR</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 PDFTools. All rights reserved. This site is protected by reCAPTCHA and the Google 
+                <a href="#">Privacy Policy</a> and 
+                <a href="#">Terms of Service</a> apply.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to tool cards
+            const toolCards = document.querySelectorAll('.tool-card');
+            toolCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
